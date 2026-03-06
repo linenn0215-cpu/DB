@@ -1,0 +1,544 @@
+/* 基礎字體與重置設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', 'Yu Gothic', 'Meiryo', sans-serif;
+    /* 增加日系常用字體 */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 日系和紙質感背景（利用重複模式與和紙色調） */
+    background-color: #f4efea;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23dac5af' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: #333;
+    padding: 2rem 0;
+}
+
+/* 日式和風長方形主卡片容器 */
+.shrine-card-container {
+    background: #fdfaf5;
+    background-image: linear-gradient(to bottom, rgba(255, 253, 249, 0.95), rgba(244, 239, 234, 0.95));
+    /* 日本金箔紙質感的雙重邊框 */
+    border: 1px solid #dac5af;
+    border-radius: 12px;
+    padding: 2.5rem 3.5rem;
+    max-width: 550px;
+    width: 90%;
+    text-align: center;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 0 0 6px #fdfaf5,
+        0 0 0 8px #b68759;
+    /* 外部木框線 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 10;
+    /* 卡片內部的雅緻角落裝飾 */
+    overflow: hidden;
+}
+
+/* 卡片四角傳統日本圖紋裝飾 (可選用偽元素繪製簡易小花紋) */
+.shrine-card-container::before,
+.shrine-card-container::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #dac5af;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.shrine-card-container::before {
+    top: 15px;
+    left: 15px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.shrine-card-container::after {
+    bottom: 15px;
+    right: 15px;
+    border-left: none;
+    border-top: none;
+}
+
+/* --- 背景神社場景裝飾 --- */
+.bg-shrine-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    /* 加入淡淡的霧氣/光暈疊層，增加空間感 */
+    background: radial-gradient(circle at center, transparent 40%, rgba(244, 239, 234, 0.6) 100%);
+}
+
+.scene-main-hall {
+    position: absolute;
+    top: 15vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    max-width: 600px;
+    opacity: 0.12;
+}
+
+.scene-torii {
+    position: absolute;
+    top: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    max-width: 800px;
+    opacity: 0.15;
+}
+
+.scene-tree-left,
+.scene-tree-right {
+    position: absolute;
+    bottom: -5vh;
+    /* 提高一點讓樹幹完整顯示 */
+    width: 60vw;
+    /* 放大樹的大小 */
+    max-width: 500px;
+    opacity: 0.85;
+    /* 加深透明度讓顏色更明顯 */
+    transform-origin: bottom center;
+    /* 設定搖擺的支點在底部 */
+    animation: tree-sway 6s ease-in-out infinite alternate;
+    /* 加入搖擺動畫 */
+}
+
+.scene-tree-left {
+    left: -15vw;
+}
+
+.scene-tree-right {
+    right: -15vw;
+    animation-delay: -3s;
+    /* 讓兩棵樹搖擺時間錯開，比較自然 */
+    transform: scaleX(-1);
+    /* 把右邊的樹鏡像反轉，讓樹枝向內 */
+}
+
+/* 樹木的隨風微幅搖擺動畫 */
+@keyframes tree-sway {
+    0% {
+        transform: scaleX(var(--scale-x, 1)) rotate(-2deg);
+    }
+
+    100% {
+        transform: scaleX(var(--scale-x, 1)) rotate(2deg);
+    }
+}
+
+/* 透過自訂變數控制原本右樹需要的鏡像反轉，同時兼顧動畫運作 */
+.scene-tree-right {
+    --scale-x: -1;
+}
+
+.scene-tree-left {
+    --scale-x: 1;
+}
+
+/* 櫻花飄落特效容器與花瓣 */
+.sakura-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    background: linear-gradient(135deg, #fff0f5, #ffb6c1);
+    /* 櫻花漸層色 */
+    /* 使用更逼真的櫻花花瓣形狀 */
+    border-radius: 10px 1px 10px 1px;
+    transform-origin: center;
+    box-shadow: 0 0 6px rgba(255, 182, 193, 0.6);
+    animation: fall linear infinite, sway ease-in-out infinite alternate;
+    opacity: 0.8;
+}
+
+/* 花瓣飄落與搖曳動畫 */
+@keyframes fall {
+    0% {
+        top: -10%;
+    }
+
+    100% {
+        top: 110%;
+    }
+}
+
+@keyframes sway {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateX(50px) rotate(45deg);
+    }
+}
+
+/* --- 標題與排版 --- */
+.shrine-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    margin-top: 1rem;
+}
+
+.title-deco {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+header h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #c62828;
+    /* 進階朱紅色 */
+    font-family: 'Yu Mincho', 'Noto Serif TC', serif;
+    /* 金色系文字外框與發光效果 (金箔字感) */
+    text-shadow:
+        -1px -1px 0 #dac5af,
+        1px -1px 0 #dac5af,
+        -1px 1px 0 #dac5af,
+        1px 1px 0 #dac5af,
+        0 4px 8px rgba(171, 63, 52, 0.4);
+    letter-spacing: 2px;
+}
+
+.shrine-subtitle {
+    font-size: 1.15rem;
+    color: #5b554b;
+    border-bottom: 2px dashed #dac5af;
+    padding-bottom: 1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* 筊杯容器 */
+.bwa-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+/* 每個筊杯的外部容器 */
+.bwa {
+    width: 75px;
+    height: 160px;
+    cursor: pointer;
+}
+
+/* 內部容器，控制 3D 翻轉效果 */
+.bwa-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+/* 定義正面(陽)與反面(陰)的共同屬性 */
+.bwa-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: 'Yu Mincho', 'Noto Serif TC', serif;
+    /* 調整為更優雅的半立體筊杯圓弧形狀 */
+    border-radius: 50% 50% 30% 30% / 65% 65% 35% 35%;
+    box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.1), 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 陽面 (平面) - 米白木紋色調 */
+.bwa-flat {
+    background: linear-gradient(135deg, #fcead2, #eec798);
+    color: #8c2a20;
+    /* 深紅色文字 */
+    border: 2px solid #b68759;
+}
+
+/* 陰面 (凸面) - 鳥居紅，使用 rotateY(180deg) 翻到背面 */
+.bwa-curved {
+    background: linear-gradient(145deg, #cc493b, #96281e);
+    color: #f7e6c3;
+    transform: rotateY(180deg);
+    border: 2px solid #5a120b;
+}
+
+/* 擲茭時的無限翻滾動畫 */
+@keyframes tumble {
+    0% {
+        transform: translateY(0) rotateX(0) rotateY(0) rotateZ(0);
+    }
+
+    25% {
+        transform: translateY(-50px) rotateX(180deg) rotateY(90deg) rotateZ(45deg);
+    }
+
+    50% {
+        transform: translateY(-80px) rotateX(360deg) rotateY(180deg) rotateZ(90deg);
+    }
+
+    75% {
+        transform: translateY(-40px) rotateX(540deg) rotateY(270deg) rotateZ(135deg);
+    }
+
+    100% {
+        transform: translateY(0) rotateX(720deg) rotateY(360deg) rotateZ(180deg);
+    }
+}
+
+.bwa.is-tossing-1 .bwa-inner {
+    animation: tumble 1.2s ease-in-out;
+}
+
+.bwa.is-tossing-2 .bwa-inner {
+    animation: tumble 1.4s ease-in-out 0.1s;
+}
+
+/* 最終狀態 */
+.bwa.is-flat .bwa-inner {
+    transform: rotateY(0deg);
+}
+
+.bwa.is-curved .bwa-inner {
+    transform: rotateY(180deg);
+}
+
+/* 按鈕樣式設計 - 日系暖簾感按鈕 */
+.toss-btn {
+    padding: 1rem 3rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #2e3b52;
+    /* 藍染 (深藍) 色調 */
+    border: 2px solid #1a2333;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1a2333;
+    /* 實心立體感按鈕 */
+    transition: all 0.1s ease;
+    font-family: 'Noto Sans TC', sans-serif;
+    letter-spacing: 2px;
+}
+
+.toss-btn:hover {
+    background-color: #3b4d6e;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1a2333;
+}
+
+.toss-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #1a2333;
+}
+
+.toss-btn:disabled {
+    background-color: #a8b2c2;
+    border-color: #8993a3;
+    box-shadow: 0 4px 0 #8993a3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 結果區域樣式 */
+.result-display {
+    margin-top: 0.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: #fffdf9;
+    /* 日本金箔紙質感的邊框 */
+    border: 2px solid #e1c699;
+    box-shadow: 0 4px 15px rgba(225, 198, 153, 0.2);
+    width: 100%;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    position: relative;
+}
+
+/* 結果區域的裝飾邊角 */
+.result-display::after {
+    content: '✧';
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    color: #e1c699;
+}
+
+.result-display::before {
+    content: '✧';
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    color: #e1c699;
+}
+
+.result-display.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.result-display h2 {
+    font-size: 2.2rem;
+    color: #ab3f34;
+    margin-bottom: 0.8rem;
+    font-family: 'Yu Mincho', 'Noto Serif TC', serif;
+}
+
+.result-display p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #4a453f;
+}
+
+/* 歷史紀錄區塊設計 */
+.history-section {
+    width: 100%;
+    margin-top: 1rem;
+    text-align: left;
+    border-top: 2px dashed #dac5af;
+    padding-top: 1.5rem;
+}
+
+.history-title {
+    font-size: 1.3rem;
+    color: #5b554b;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.history-list {
+    list-style: none;
+    /* 移除預設點點 */
+    max-height: 200px;
+    overflow-y: auto;
+    /* 超過高度時滾動 */
+    padding-right: 0.5rem;
+}
+
+/* 自訂捲軸樣式 (僅適用 WebKit 瀏覽器) */
+.history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: #f1ebd8;
+    border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: #c3ad94;
+    border-radius: 3px;
+}
+
+/* 單條紀錄樣式 */
+.history-item {
+    background: #fff;
+    border: 1px solid #dac5af;
+    border-left: 4px solid #ab3f34;
+    /* 左側標誌紅色小邊條 */
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: #4a4a4a;
+    animation: slideIn 0.3s ease-out;
+    /* 新紀錄滑入動畫 */
+}
+
+/* 紀錄滑入動畫 */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.history-item-time {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.history-item-result {
+    font-weight: bold;
+    color: #ab3f34;
+    font-size: 1.1rem;
+}
+
+/* 響應式設計：小螢幕手機調整 */
+@media (max-width: 480px) {
+    .shrine-card-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .scene-main-hall {
+        width: 120vw;
+        top: 10vh;
+    }
+
+    .scene-tree-left,
+    .scene-tree-right {
+        width: 65vw;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .title-deco {
+        font-size: 1.5rem;
+    }
+
+    .bwa {
+        width: 60px;
+        height: 125px;
+    }
+
+    .toss-btn {
+        font-size: 1.2rem;
+        padding: 0.8rem 2rem;
+    }
+}
